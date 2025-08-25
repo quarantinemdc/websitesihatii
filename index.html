@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>`
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Komoditas Ikan Wajib Periksa</title>
+    <meta name="description" content="Informasi komoditas ikan wajib periksa karantina ikan di Indonesia.">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+    <!-- JS -->
+    <script src="js/script.js" defer></script>
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    
+</head>
+<!-- Library XLSX untuk membaca file Excel -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+<!-- Script untuk membaca dan menampilkan data -->
+<script src="js/pnbp.js"></script>
+<section>
+    <h2>Daftar Tarif PNBP</h2>
+    <div id="tabelPNBP"></div>
+    <h2>Daftar Tarif PNBP</h2>
+<div id="tabelPNBP">Memuat data...</div>
+</section>
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="images/karantinalogo.jpg" alt="Logo Barantin">
+            <img src="images/torangbisalogo.jpg" alt="Logo Torang Bisa">
+        </div>
+        <h1>SIHATI: Sistem Informasi Karantina Ikan</h1>
+        <h2>"KOMODITAS DOMINAN IKAN SULAWESI UTARA"</h2>
+    </header>  
+
+    <!-- Pencarian -->
+    <input type="text" id="search" placeholder="Cari komoditas...">
+
+<!-- Tombol Modern -->
+<div class="link-buttons">
+    <a href="https://wa.me/62XXXXXXXXXX" target="_blank">
+        <i class="fab fa-whatsapp"></i> WhatsApp Kami
+    </a>
+    <a href="https://website-resmi.com" target="_blank">
+        <i class="fas fa-globe"></i> Website Resmi
+    </a>
+    <a href="peta.html" target="_blank">
+        <i class="fas fa-map"></i> Peta Interaktif
+    </a>
+</div>
+
+
+    <!-- Filter Kategori -->
+    <select id="filterKategori">
+        <option value="semua">Semua Kategori</option>
+        <option value="ikan konsumsi">Ikan Konsumsi</option>
+        <option value="ikan hias">Ikan Hias</option>
+        <option value="krustasea">Krustasea</option>
+        <option value="lainnya">Lainnya</option>
+    </select>
+
+    <!-- Container Kartu Komoditas -->
+    <div class="container" id="cardsContainer">
+        <!-- Kartu ikan akan muncul di sini -->
+    </div>
+
+    <!-- Modal Detail -->
+    <div id="detail" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeModal">&times;</span>
+            <img id="modalImage" src="" alt="Detail gambar komoditas ikan">
+            <h2 id="modalTitle"></h2>
+            <h4 id="modalSubtitle"></h4>
+            <p id="modalText"></p>
+            <p id="modalCatatan" style="font-style: italic; color: #555;"></p>
+        </div>
+    </div>
+
+    <hr>
+
+    <!-- Hitung Biaya -->
+    <section id="hitungBiaya">
+        <h2>Hitung Biaya Pengiriman</h2>
+        <label for="jenisIkan">Pilih Komoditas:</label>
+        <select id="jenisIkan"></select>
+
+        <label for="jumlahIkan">Jumlah (ekor/kg):</label>
+        <input type="number" id="jumlahIkan" min="1" placeholder="Masukkan jumlah...">
+
+        <button id="hitungBtn">Hitung</button>
+        <p id="hasilBiaya"></p>
+    </section>
+
+    <!-- JS Peta -->
+    <script src="peta-sulut.js"></script>
+</body>
+</html>

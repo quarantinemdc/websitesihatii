@@ -1,0 +1,268 @@
+/* ===== RESET & DASAR ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #ddf7e1;
+    color: #333;
+}
+
+/* ===== HEADER ===== */
+header {
+    background: linear-gradient(to right, #799283, #75ca96);
+    color: #fdfdfd;
+    text-align: center;
+    padding: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.logo-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 10px;
+}
+
+.logo-container img {
+    height: 80px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* ===== FILTER & SEARCH ===== */
+#filterKategori,
+#search {
+    width: 80%;
+    display: block;
+    margin: 10px auto;
+    padding: 12px;
+    font-size: 16px;
+    border: 2px solid #C8E6C9;
+    border-radius: 25px;
+    outline: none;
+    transition: 0.3s;
+}
+
+#filterKategori:focus,
+#search:focus {
+    border-color: #0077b6;
+}
+
+/* ===== CONTAINER KARTU ===== */
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 20px;
+    gap: 20px;
+}
+
+/* ===== KARTU ===== */
+.card {
+    background: #e8f5e9;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    width: 250px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 15px;
+    text-align: center;
+}
+
+.card-title {
+    font-weight: bold;
+    color: #2e7d32;
+    margin-bottom: 5px;
+}
+
+.card-subtitle {
+    font-style: italic;
+    color: #558b2f;
+    margin-bottom: 10px;
+}
+
+.card-text {
+    font-size: 14px;
+    color: #555;
+}
+
+/* ===== MODAL ===== */
+#detail.modal {
+    display: flex;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal.show {
+    visibility: visible;
+    opacity: 1;
+}
+
+.modal-content {
+    background-color: white;
+    border: 2px solid #4caf50;
+    max-width: 500px;
+    width: 90%;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    position: relative;
+}
+
+.modal-content img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.close-btn {
+    position: fixed;
+    top: 10px;
+    right: 15px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #333;
+}
+
+/* ===== FORM HITUNG BIAYA ===== */
+#hitungBiaya {
+    background-color: #72ac75;
+    padding: 20px;
+    margin: 30px auto;
+    max-width: 500px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+#hitungBiaya label,
+#hitungBiaya select,
+#hitungBiaya input,
+#hitungBiaya button,
+#hitungBiaya p {
+    display: block;
+    width: 100%;
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+#hitungBiaya button {
+    background-color: #388e3c;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#hitungBiaya button:hover {
+    background-color: #2e7d32;
+}
+
+/* ===== TOMBOL KONTAK ===== */
+.tombol-container {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.tombol-container a {
+    padding: 10px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    color: white;
+    transition: background 0.3s;
+}
+
+.btn-wa { background-color: #25D366; }
+.btn-wa:hover { background-color: #1DA851; }
+
+.btn-web { background-color: #007BFF; }
+.btn-web:hover { background-color: #0056b3; }
+
+.btn-peta { background-color: #28a745; }
+.btn-peta:hover { background-color: #1e7e34; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+    .card {
+        width: 90%;
+    }
+    #filterKategori, #search {
+        width: 90%;
+    }
+}
+
+/* ===== PETA INTERAKTIF ===== */
+#petaInteraktif {
+    display: none; /* Sembunyikan saat awal */
+}
+
+#petaPenyakitIkan h2 {
+    text-align: center;
+    margin-bottom: 15px;
+}
+/* Container tombol */
+.link-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+/* Style umum untuk semua tombol */
+.link-buttons a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background-color: #1f8a4c; /* hijau karantina */
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+/* Hover efek */
+.link-buttons a:hover {
+    background-color: #145c34; /* hijau lebih gelap saat hover */
+    transform: translateY(-2px);
+}
+
+/* Ikon */
+.link-buttons a i {
+    font-size: 16px;
+}
